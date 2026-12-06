@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastClaude — ask, and it's already pouring</title>
+  <meta name="description" content="FastClaude is Claude, or GPT through your own AI gateway, on Android, the web and Windows, tuned so the first word arrives in about 0.39 s, with Human tone, hands-free and a code workspace on Windows.">
+  <meta name="author" content="Abhinav Velaga">
+  <meta name="theme-color" content="#E6EAF0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/demo.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310141B'/%3E%3Cpath d='M16 6c4 5 7 8.6 7 12.2A7 7 0 0 1 9 18.2C9 14.6 12 11 16 6z' fill='%23E6EAF0'/%3E%3Ccircle cx='19.5' cy='19' r='2' fill='%23FF5A2E'/%3E%3C/svg%3E">
+  <script type="importmap">
+{
+  "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" },
+  "integrity": { "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28" }
+}
+  </script>
+  <script>
+    (function () {
+      var pref = null; try { pref = localStorage.getItem("fc-motion"); } catch (e) {}
+      var sys = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.FC_REDUCE = pref === "off" ? true : pref === "on" ? false : sys;
+      var c = document.documentElement.classList; c.add("js"); if (window.FC_REDUCE) c.add("reduce");
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to install</a>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="FastClaude, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5c4.2 5.2 7.4 9 7.4 12.8a7.4 7.4 0 0 1-14.8 0C8.6 14 11.8 10.2 16 5z"/><circle cx="19.6" cy="18.6" r="2.1"/></svg>
+      <span>FastClaude</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#chat" data-nav="1">Chat</a>
+      <a href="#models" data-nav="2">Models</a>
+      <a href="#speed" data-nav="3">Speed</a>
+      <a href="#code" data-nav="5">Code</a>
+      <a href="#handsfree" data-nav="6">Hands-free</a>
+      <a href="#everywhere" data-nav="7">Apps</a>
+    </nav>
+    <a class="nav-cta" href="#install">Install</a>
+    <button class="motion" id="motion" type="button" aria-pressed="true"><span class="motion-dot" aria-hidden="true"></span><span class="motion-label">Motion on</span></button>
+  </header>
+
+  <p class="form-cap" aria-hidden="true"><span>the liquid is now</span> <b id="formcap">drop</b></p>
+
+  <main id="top">
+    <!-- 0 · HERO -->
+    <section class="scene hero" data-scene="0" aria-labelledby="h-hero">
+      <div class="col">
+        <p class="eyebrow rv">FastClaude · for Android, the web and Windows</p>
+        <h1 id="h-hero" class="display rv">Ask.<br>It's already <em>pouring.</em></h1>
+        <p class="lede rv">Claude, or GPT through your own AI gateway, with the waiting taken out. The first word lands in about <b>0.39 s</b>, the rest streams in behind it, and on Windows a full code workspace sits in the same window.</p>
+        <div class="cta-row rv">
+          <a class="btn btn-ink" href="#install">Install FastClaude</a>
+          <a class="btn btn-glass" href="#chat">Try the chat</a>
+        </div>
+      </div>
+      <p class="hint rv" aria-hidden="true">move your cursor: it's a drop too</p>
+    </section>
+
+    <!-- 1 · CHAT -->
+    <section class="scene" id="chat" data-scene="1" aria-labelledby="h-chat">
+      <div class="col">
+        <p class="kicker rv">Chat</p>
+        <h2 id="h-chat" class="display rv">Everything you'd expect from Claude, <em>only sooner.</em></h2>
+        <p class="rv">A replay of the real app. Tap an example, switch models from the chip, turn on thinking or search, attach a file, dictate, then tap the speed line under the reply.</p>
+        <div class="glass demo-wrap rv" data-tilt="2.5"><div data-demo="chat" data-autoplay></div></div>
+        <ul class="facts rv">
+          <li><b>Four Claude models</b> from the chip: Opus 5.5 (default), Sonnet 5.5, Haiku 5.5 and Fable 5.1. Signed in, the chip also lists your gateway’s models.</li>
+          <li><b>Extended thinking</b> with a live summary, effort from Medium to Max.</li>
+          <li><b>Web search</b> with numbered source pills under the answer.</li>
+          <li><b>Up to 10 attachments:</b> photos, PDFs up to 30 MB, text and code up to 2 MB.</li>
+          <li><b>Edit or retry</b> any turn and flip between versions with <code>‹ 1 / 2 ›</code>.</li>
+          <li><b>Chats</b> you can search, star, rename and download as Markdown, titled for you by Haiku.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2 · MODELS -->
+    <section class="scene" id="models" data-scene="2" aria-labelledby="h-models">
+      <div class="col">
+        <p class="kicker rv">Models · AI gateway</p>
+        <h2 id="h-models" class="display rv">One stream in. <em>Any model out.</em></h2>
+        <p class="rv">Sign in to FastClaude and your AI gateway hands you its models: Claude, GPT, ChatGPT, the o-series and Codex, from the same chip and with no other key on your device. The chrome pours your question through the gateway ring into whichever model answers. Try it below, then play the gateway admin and turn on <b>Force</b>.</p>
+        <div class="glass demo-wrap rv" data-tilt="2"><div data-demo="gateway" data-autoplay></div></div>
+        <ul class="facts rv">
+          <li><b>Gateway default</b> follows whatever the gateway sets. Pick a model to override it, until the admin turns on <b>Force</b> and the picker locks.</li>
+          <li><b>No key on your device.</b> The gateway’s key stays on the server. Your device signs in, and the server swaps that sign-in for the key.</li>
+          <li><b>Translated for GPT.</b> The app speaks the Messages API and the gateway translates it, with images, function calls, reasoning effort and JSON-schema output on models that support them.</li>
+          <li><b>Code on Windows</b> picks from the same catalog. Each task pins its model, and stops rather than quietly switching if that model goes away.</li>
+          <li><b>Your own key still works:</b> Anthropic, or Microsoft Foundry on Azure, which the chat offers when Anthropic says you’ve hit your usage limit.</li>
+          <li><b>Chat models only.</b> Image generation, realtime audio, transcription and embeddings stay off the list.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3 · SPEED -->
+    <section class="scene" id="speed" data-scene="3" aria-labelledby="h-speed">
+      <div class="col">
+        <p class="kicker rv">Speed</p>
+        <h2 id="h-speed" class="display rv"><em>0.39</em> seconds to the first word.</h2>
+        <p class="rv">Every reply carries its own receipt. The work happens before you hit send: by then the connection is open and your chat is already in the cache.</p>
+        <div class="glass rv" data-demo="receipt"></div>
+        <table class="models rv">
+          <caption>Time to the first word, measured before release</caption>
+          <tbody>
+            <tr><th scope="row">Haiku 5.5</th><td><i style="--w:.33"></i></td><td>0.24–0.27 s</td></tr>
+            <tr><th scope="row">Sonnet 5.5</th><td><i style="--w:.52"></i></td><td>0.39 s</td></tr>
+            <tr><th scope="row">Opus 5.5 · fast</th><td><i style="--w:1"></i></td><td>0.75 s</td></tr>
+          </tbody>
+        </table>
+        <ul class="facts two rv">
+          <li><b>Warm at launch.</b> The connection opens when the app does and stays alive.</li>
+          <li><b>Warm on tap.</b> Tapping the box re-warms it and pre-loads your chat into the cache.</li>
+          <li><b>1 to 13 ms</b> from your tap on send to the request on the wire.</li>
+          <li><b>Long chats</b> are warmed when you open them, so a reply after a break starts in about a second.</li>
+          <li><b>The answer's start stays in view</b> while the rest streams in below.</li>
+          <li><b>Speed test</b> in Settings measures your own times against the targets.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 · HUMAN TONE -->
+    <section class="scene" id="tone" data-scene="4" aria-labelledby="h-tone">
+      <div class="col">
+        <p class="kicker rv">Human tone</p>
+        <h2 id="h-tone" class="display rv">Replies like a person <em>typing,</em> not a press release.</h2>
+        <p class="rv">One switch, and no more “Certainly! Great question!”. Pick a style and it answers like a friend on WhatsApp, at chat length. Write in a mix of Hindi, Tamil, Telugu, Kannada or Malayalam and it answers in the same mix.</p>
+        <div class="glass demo-wrap rv" data-tilt="2"><div data-demo="tone"></div></div>
+        <p class="fine rv">It never assumes your gender, and the speed doesn't change: the tone instruction is cached and pre-warmed with the rest of the chat.</p>
+      </div>
+    </section>
+
+    <!-- 5 · CODE -->
+    <section class="scene wide" id="code" data-scene="5" aria-labelledby="h-code">
+      <div class="col">
+        <p class="kicker rv">Code · Windows</p>
+        <h2 id="h-code" class="display rv">A code workspace, <em>in the same window.</em></h2>
+        <p class="rv">Open a folder, pick a mode, describe the task and press <kbd>Ctrl</kbd> <kbd>Enter</kbd>. Try all three modes below.</p>
+      </div>
+      <div class="glass demo-wrap code-wrap rv" data-tilt="1.2"><div data-demo="code" data-autoplay></div></div>
+      <ul class="facts three rv">
+        <li><b>Review</b> shows every diff first; apply or undo the whole change set at once.</li>
+        <li><b>Autonomous</b> runs your tests in a temporary Git checkout, pushes a <code>fastclaude/</code> branch and opens a draft PR with <code>gh</code>.</li>
+        <li><b>Investigate</b> answers questions about the code and never edits.</li>
+        <li><b>MCP servers</b> you set up for Claude Code, Codex, VS Code or Copilot CLI are found for you, up to 12.</li>
+        <li><b>Your rules:</b> it follows <code>AGENTS.md</code> or <code>CLAUDE.md</code>, runs hooks from <code>.fastclaude/hooks.json</code>, and loads plugins.</li>
+        <li><b>Source control</b> built in: branches, staging, commit and push. Pin up to 8 file excerpts as context.</li>
+      </ul>
+    </section>
+
+    <!-- 6 · HANDS-FREE -->
+    <section class="scene" id="handsfree" data-scene="6" aria-labelledby="h-hands">
+      <div class="col">
+        <p class="kicker rv">Hands-free</p>
+        <h2 id="h-hands" class="display rv">Talk. It answers at the <em>first pause.</em></h2>
+        <p class="rv">Hands-free keeps listening and starts at the first short pause: <b>0.88 to 0.94 s</b> from the end of a question to the first word. Practise with <b>Interview me</b>, or let <b>Help me answer</b> draft from your own setup while a teleprompter follows your voice.</p>
+        <div class="glass demo-wrap rv" data-tilt="2"><div data-demo="hands" data-autoplay></div></div>
+        <p class="fine rv"><b>Screen share</b> (Windows 1.2.0 or newer, Chrome and Edge): pick a window in FastClaude's own picker and Claude sees it with your next question. Stop ends it.</p>
+      </div>
+    </section>
+
+    <!-- 7 · EVERYWHERE -->
+    <section class="scene" id="everywhere" data-scene="7" aria-labelledby="h-every">
+      <div class="col">
+        <p class="kicker rv">Apps and sync</p>
+        <h2 id="h-every" class="display rv">Three apps, <em>the same chats.</em></h2>
+        <div class="apps rv">
+          <article class="glass"><h3>Android</h3><p>Native, about 8 MB, Android 9 or newer. A reply keeps streaming when you switch apps, and your key sits in the Android Keystore.</p></article>
+          <article class="glass"><h3>Web</h3><p>Installable from Chrome or Edge and starts offline. Your key stays in the browser, and requests go straight to Anthropic or through your gateway.</p></article>
+          <article class="glass"><h3>Windows</h3><p>On screen in about 0.6 s. <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>Space</kbd> calls it from any app, <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>T</kbd> keeps it on top.</p></article>
+        </div>
+        <div class="glass demo-wrap rv"><div data-demo="link"></div></div>
+        <ul class="facts two rv">
+          <li><b>Linked devices</b> are opt-in: a 12-character code or QR, good for 10 minutes, syncs chats, versions, stars and hands-free setups.</li>
+          <li><b>Sign in</b> with a one-time code sent to your e-mail. Your API, Deepgram and Foundry keys are kept encrypted in your account.</li>
+          <li><b>Your data</b> lives in your own Cloudflare D1 database, readable by whoever runs that account.</li>
+          <li><b>Providers:</b> your Anthropic key, Microsoft Foundry on Azure, or your AI gateway’s Claude and GPT models.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 8 · INSTALL -->
+    <section class="scene" id="install" data-scene="8" aria-labelledby="h-install">
+      <div class="col">
+        <p class="kicker rv">Install</p>
+        <h2 id="h-install" class="display rv">Pour it <em>onto your device.</em></h2>
+        <div class="glass install rv">
+          <div class="tabs" role="tablist" aria-label="Choose your device" data-tabs>
+            <button role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true" data-tab="win">Windows</button>
+            <button role="tab" id="tab-and" aria-controls="pane-and" aria-selected="false" data-tab="and" tabindex="-1">Android</button>
+            <button role="tab" id="tab-web" aria-controls="pane-web" aria-selected="false" data-tab="web" tabindex="-1">Web</button>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-win" aria-labelledby="tab-win">
+            <ol class="steps">
+              <li><p>Install the launcher with npm (Node 20 or newer):</p><div class="cmd"><code>npm install -g fastclaude-desktop --registry=https://fastclaude-npm.abhinav-unitedstates.workers.dev</code><button class="copy-btn" type="button" data-copy>Copy</button></div></li>
+              <li><p>Run it. The first run downloads the latest release, checks its SHA-256 and installs it for you only, with no admin rights:</p><div class="cmd"><code>fastclaude</code><button class="copy-btn" type="button" data-copy>Copy</button></div></li>
+              <li><p><code>fastclaude update</code> gets the newest version and keeps your chats and settings.</p></li>
+            </ol>
+            <div class="term" aria-label="Example terminal output"><div class="term-bar"><i></i><i></i><i></i><span>PowerShell · example output</span></div><pre id="termout"></pre></div>
+            <p class="fine">Using the installer instead? Run <code>FastClaude-Setup-&lt;version&gt;.exe</code>. It isn't code-signed yet, so Windows may say "Windows protected your PC": choose <b>More info</b>, then <b>Run anyway</b>.</p>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-and" aria-labelledby="tab-and" hidden>
+            <ol class="steps">
+              <li><p>Copy <code>FastClaude-1.5.0.apk</code> to your phone by USB, Google Drive or e-mail.</p></li>
+              <li><p>Open it. If Android asks, allow <b>Install unknown apps</b> for the app you opened it from, then tap <b>Install</b>.</p></li>
+              <li><p>Paste your Anthropic API key (checked with Anthropic and encrypted by the Android Keystore), or sign in and pick a <b>Hosted chat model</b> on the welcome screen.</p></li>
+            </ol>
+            <p class="fine">With USB debugging on: <code>adb install -r FastClaude-1.5.0.apk</code>. It installs over an earlier FastClaude and keeps your chats.</p>
+          </div>
+          <div class="pane" role="tabpanel" id="pane-web" aria-labelledby="tab-web" hidden>
+            <ol class="steps">
+              <li><p>Open <a href="https://fastclaude.abhinav-usage.workers.dev" rel="noopener">the FastClaude web app</a> in Chrome or Edge.</p></li>
+              <li><p>Paste your Anthropic API key or choose Microsoft Foundry (the key stays encrypted in your browser), or sign in and choose <b>Use gateway</b>.</p></li>
+              <li><p>Choose <b>Install</b> in the address bar to get its own window. It starts even offline.</p></li>
+            </ol>
+            <p class="fine">Then open <b>Settings › Run speed test</b> to measure your own first-word times.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 · CLOSER -->
+    <section class="scene closer" data-scene="9" aria-labelledby="h-close">
+      <div class="col">
+        <h2 id="h-close" class="display giant rv">Stop waiting for the <em>first word.</em></h2>
+        <div class="cta-row rv"><a class="btn btn-ink" href="#install">Install FastClaude</a><a class="btn btn-glass" href="#top">Back to the top</a></div>
+      </div>
+      <footer class="foot">
+        <p>The chat, code and hands-free panels on this page are scripted replays: nothing is sent anywhere. Their timings use FastClaude's measured first-word times and its mock API's model profiles. Speeds were measured before release on an Android 16 emulator and a desktop JVM against that mock; the server's part depends on Anthropic's load and your network, so run the speed test for your own numbers.</p>
+        <p>FastClaude · made by Abhinav Velaga · uses your own API key or your AI gateway</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" defer></script>
+  <script src="js/core.js" defer></script>
+  <script src="js/demo.js" defer></script>
+  <script type="module" src="js/world.js"></script>
+</body>
+</html>
